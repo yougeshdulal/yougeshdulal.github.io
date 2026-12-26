@@ -56,14 +56,11 @@ body {
 }
 
 /* Japanese text: fonts made for it, and more room between the lines. */
-html[lang="ja"] body {
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
-    "BIZ UDPGothic", Meiryo, system-ui, sans-serif;
-  line-height: 1.85;
-}
-
+html[lang="ja"] body,
 p[lang="ja"],
 div[lang="ja"] {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "BIZ UDPGothic", Meiryo, system-ui, sans-serif;
   line-height: 1.85;
 }
 
