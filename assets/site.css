@@ -1,0 +1,287 @@
+/* The look of the FizzaBoom pages. No scripts, no fonts or pictures from
+   other sites: a visitor's browser asks this site only. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #eef0ff;
+  --bg-glow: #dfe3ff;
+  --card: #ffffff;
+  --ink: #1a203e;
+  --ink-soft: #4a5275;
+  --line: #d9dcf2;
+  --link: #3a45d6;
+  --board: #1a203e;
+  --on-board: #ffffff;
+  --on-board-soft: #c9cff5;
+  --accent-a: #4f6bff;
+  --accent-b: #7b5cfa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10142a;
+    --bg-glow: #1b2147;
+    --card: #1a203e;
+    --ink: #eef0ff;
+    --ink-soft: #b3b9dc;
+    --line: #2c3460;
+    --link: #9fb0ff;
+    --board: #0b0e1f;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: radial-gradient(
+    60rem 28rem at 50% -6rem,
+    var(--bg-glow),
+    transparent
+  );
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Sans",
+    "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* Japanese text: fonts made for it, and more room between the lines. */
+html[lang="ja"] body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "BIZ UDPGothic", Meiryo, system-ui, sans-serif;
+  line-height: 1.85;
+}
+
+p[lang="ja"],
+div[lang="ja"] {
+  line-height: 1.85;
+}
+
+html[lang="ja"] h1 {
+  line-height: 1.4;
+}
+
+/* Words that stay together when a line breaks. */
+.keep {
+  display: inline-block;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent-a);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---- The bar at the top ---- */
+
+.top {
+  background: var(--board);
+  color: var(--on-board);
+}
+
+.top-inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-right: auto;
+  color: var(--on-board);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 24%;
+  display: block;
+}
+
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  font-size: 0.98rem;
+}
+
+.top nav a {
+  color: var(--on-board-soft);
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+
+.top nav a:hover,
+.top nav a[aria-current="page"] {
+  color: var(--on-board);
+  text-decoration: underline;
+}
+
+/* ---- A page of text ---- */
+
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.75rem, 5vw, 2.3rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 2.2rem 0 0.5rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+h3 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.08rem;
+}
+
+p,
+ul {
+  margin: 0 0 1rem;
+}
+
+ul {
+  padding-left: 1.3rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+.meta {
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  padding: 1.1rem 1.3rem;
+  margin: 1.4rem 0;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.card h2,
+.card h3 {
+  margin-top: 0;
+}
+
+.mail {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ---- The first page ---- */
+
+.hero {
+  text-align: center;
+  padding-top: 1rem;
+}
+
+.hero img {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 24%;
+  box-shadow: 0 0.9rem 2rem rgba(26, 32, 62, 0.28);
+}
+
+.hero h1 {
+  margin-top: 1.1rem;
+  font-size: clamp(2.2rem, 8vw, 3.2rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero h1 {
+    background: linear-gradient(90deg, #8fa2ff, #b79cff);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+.hero p {
+  max-width: 34rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.two .card {
+  margin: 0;
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.links li {
+  margin: 0.35rem 0 0;
+}
+
+/* ---- The foot of every page ---- */
+
+.foot {
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.foot-inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2.5rem;
+}
+
+.foot p {
+  margin: 0 0 0.4rem;
+}
